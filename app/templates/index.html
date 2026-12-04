@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102923">
+  <title>Mapa de Pré-Requisitos</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Mapa de Pré-Requisitos, início">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>MAPA<span class="brand-light">/CURSO</span></span>
+      </a>
+      <div class="topbar-meta"><span class="live-dot"></span> ESTRUTURA ATIVA <span class="topbar-divider">·</span> GRAFO DIRECIONADO</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span>PROJETO DE ESTRUTURAS DE DADOS</span><span class="eyebrow-line"></span></p>
+          <h1>Uma trajetória clara<br>começa pelas <em>bases.</em></h1>
+          <p class="hero-description">Organize as disciplinas, entenda suas dependências e descubra uma sequência possível para avançar no curso.</p>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
+          <div class="visual-node node-a">A</div><div class="visual-node node-b">B</div><div class="visual-node node-c">C</div>
+          <div class="visual-link link-ab"></div><div class="visual-link link-bc"></div>
+          <span class="visual-caption">PRÉ-REQUISITO <b>→</b> DISCIPLINA</span>
+        </div>
+      </section>
+
+      <section class="stats" aria-label="Resumo do grafo">
+        <article class="stat-card"><span class="stat-label">DISCIPLINAS</span><div><strong id="stat-vertices">—</strong><span class="stat-note">vértices cadastrados</span></div><span class="stat-symbol">◉</span></article>
+        <article class="stat-card"><span class="stat-label">DEPENDÊNCIAS</span><div><strong id="stat-edges">—</strong><span class="stat-note">arestas direcionadas</span></div><span class="stat-symbol">↗</span></article>
+        <article class="stat-card stat-health"><span class="stat-label">INTEGRIDADE DO MAPA</span><div><strong id="stat-health">Analisando</strong><span class="stat-note" id="stat-health-note">verificando ciclos</span></div><span class="health-indicator" id="health-indicator"></span></article>
+      </section>
+
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+      <section class="work-grid">
+        <article class="panel edit-panel">
+          <div class="panel-heading"><div><p class="section-kicker">01 / CONSTRUIR</p><h2>Editar o mapa</h2></div><span class="panel-icon">＋</span></div>
+          <p class="panel-intro">Cadastre disciplinas e conecte cada uma aos seus pré-requisitos diretos.</p>
+
+          <form id="vertex-form" class="form-block">
+            <label for="vertex-name">Nova disciplina</label>
+            <div class="input-row"><input id="vertex-name" name="nome" type="text" maxlength="80" placeholder="Ex.: Cálculo I" required><button class="button button-dark" type="submit">Adicionar <span>＋</span></button></div>
+          </form>
+
+          <div class="form-separator"></div>
+
+          <form id="edge-form" class="form-block">
+            <label for="edge-course">Criar dependência</label>
+            <p class="field-hint">Escolha a disciplina e o conteúdo que deve vir antes.</p>
+            <select id="edge-course" required><option value="">Disciplina que exige</option></select>
+            <div class="dependency-arrow" aria-hidden="true">↓</div>
+            <label class="sr-only" for="edge-prerequisite">Pré-requisito necessário</label>
+            <select id="edge-prerequisite" required><option value="">Pré-requisito necessário</option></select>
+            <button class="button button-outline" type="submit">Conectar disciplinas <span>↗</span></button>
+          </form>
+          <p class="direction-note"><strong>Como ler:</strong> “Estruturas de Dados → Programação I” significa que Programação I é pré-requisito de Estruturas de Dados.</p>
+        </article>
+
+        <article class="panel explore-panel">
+          <div class="panel-heading"><div><p class="section-kicker">02 / EXPLORAR</p><h2>Encontrar uma rota</h2></div><span class="panel-icon panel-icon-soft">⌁</span></div>
+          <p class="panel-intro">Use a busca em largura para percorrer pré-requisitos por camadas.</p>
+          <form id="bfs-form" class="form-block bfs-form">
+            <label for="bfs-start">Começar por uma disciplina</label>
+            <div class="input-row"><select id="bfs-start" required><option value="">Selecione uma disciplina</option></select><button class="button button-green" type="submit">Buscar níveis <span>→</span></button></div>
+          </form>
+          <div id="bfs-result" class="result-box empty-result"><span class="result-mark">↳</span><span>Selecione uma disciplina para ver os pré-requisitos por nível.</span></div>
+
+          <div class="analysis-divider"></div>
+          <div class="analysis-row"><div><p class="section-kicker">BUSCA EM PROFUNDIDADE</p><h3>Validar a sequência</h3><p>Encontre ciclos e confira uma ordem possível de estudo.</p></div><button id="analyze-button" class="icon-button" type="button" aria-label="Analisar grafo">→</button></div>
+          <div id="analysis-result" class="analysis-result"><span class="analysis-placeholder">A análise considera todas as disciplinas, inclusive componentes desconectados.</span></div>
+        </article>
+      </section>
+
+      <section class="panel map-panel">
+        <div class="panel-heading map-heading"><div><p class="section-kicker">03 / VISÃO GERAL</p><h2>Topologia do curso</h2></div><div class="legend"><span><i class="legend-course"></i> disciplina</span><span><i class="legend-edge">→</i> exige</span></div></div>
+        <p class="panel-intro">Cada cartão mostra os pré-requisitos diretos. Remover uma disciplina também elimina suas conexões.</p>
+        <div id="graph-view" class="graph-view"><div class="loading-state">Carregando estrutura…</div></div>
+      </section>
+    </main>
+
+    <footer class="footer"><span>MAPA/CURSO <span class="footer-separator">·</span> ESTRUTURAS DE DADOS II</span><span>Busca em Largura (BFS) <b>+</b> Busca em Profundidade (DFS)</span></footer>
+  </div>
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>
