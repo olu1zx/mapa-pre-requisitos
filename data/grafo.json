@@ -1,0 +1,23 @@
+{
+  "vertices": [
+    "Algoritmos e Lógica",
+    "Programação I",
+    "Estruturas de Dados",
+    "Banco de Dados I",
+    "Engenharia de Software",
+    "Compiladores",
+    "Arquitetura de Computadores",
+    "Redes de Computadores",
+    "Segurança da Informação",
+    "Libras"
+  ],
+  "arestas": [
+    {"disciplina": "Programação I", "pre_requisito": "Algoritmos e Lógica"},
+    {"disciplina": "Estruturas de Dados", "pre_requisito": "Programação I"},
+    {"disciplina": "Banco de Dados I", "pre_requisito": "Programação I"},
+    {"disciplina": "Engenharia de Software", "pre_requisito": "Estruturas de Dados"},
+    {"disciplina": "Compiladores", "pre_requisito": "Estruturas de Dados"},
+    {"disciplina": "Redes de Computadores", "pre_requisito": "Arquitetura de Computadores"},
+    {"disciplina": "Segurança da Informação", "pre_requisito": "Redes de Computadores"}
+  ]
+}
